@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Avançado: Teoria Política e o Direito</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .main-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-family: 'Lora', serif;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            padding: 12px 25px;
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: #3498db;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        /* Estilos do Artigo */
+        #article-panel h2 {
+            color: #2980b9;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-top: 30px;
+        }
+        #article-panel p {
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        #article-panel strong {
+            color: #2c3e50;
+        }
+
+        /* Estilos do Quiz */
+        .question-block {
+            margin-bottom: 25px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .question {
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .options label {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        
+        .options label:hover {
+            background-color: #f5f5f5;
+        }
+
+        textarea {
+            width: 95%;
+            padding: 15px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1em;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 0.95em;
+            display: none;
+        }
+
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .explanation {
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
+            padding-left: 15px;
+            border-left: 3px solid #bdc3c7;
+            line-height: 1.6;
+        }
+        
+        .model-answer {
+             font-weight: bold;
+             margin-top: 10px;
+        }
+
+        #submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            display: block;
+            margin: 30px auto 0;
+        }
+        
+        #results {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Teoria Política e o Direito</h1>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="showPanel('quiz-panel')">Quiz Interativo</button>
+            <button class="tab-button" onclick="showPanel('article-panel')">Painel de Estudo</button>
+        </div>
+
+        <div id="quiz-panel" class="panel active">
+            <form id="quiz-form">
+                <div class="question-block">
+                    <p class="question">1. Ao afirmar que o ser humano é um "animal político" (zoon politikon), Aristóteles sugere que a finalidade da política é, primariamente:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="a"> A) A conquista de poder e território por meio da força.</label>
+                        <label><input type="radio" name="q1" value="b"> B) A busca pelo bem-comum e a realização da natureza humana na pólis.</label>
+                        <label><input type="radio" name="q1" value="c"> C) A criação de um contrato social para sair do estado de natureza.</label>
+                        <label><input type="radio" name="q1" value="d"> D) O controle da vida pública por uma elite de filósofos.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">2. O pensamento de Maquiavel, especialmente a relação entre "Virtù" e "Fortuna", representa uma ruptura com a política clássica porque:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="a"> A) Defende que o governante deve sempre agir com ética e moralidade cristã.</label>
+                        <label><input type="radio" name="q2" value="b"> B) Prioriza a análise da política como ela é (realidade), em vez de como deveria ser (ideal).</label>
+                        <label><input type="radio" name="q2" value="c"> C) Propõe um governo democrático baseado na vontade popular.</label>
+                        <label><input type="radio" name="q2" value="d"> D) Condena qualquer forma de governo que não seja a monarquia hereditária.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">3. Como a visão do "estado de natureza" em Thomas Hobbes se diferencia fundamentalmente da de Jean-Jacques Rousseau?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="a"> A) Para ambos, o estado de natureza é pacífico, mas Hobbes acredita na propriedade privada.</label>
+                        <label><input type="radio" name="q3" value="b"> B) Hobbes o vê como um estado de guerra constante, enquanto Rousseau o idealiza como um período de inocência e bondade.</label>
+                        <label><input type="radio" name="q3" value="c"> C) Rousseau descreve a "guerra de todos contra todos", enquanto Hobbes fala do "bom selvagem".</label>
+                        <label><input type="radio" name="q3" value="d"> D) Não há diferença; ambos os contratualistas partem do mesmo pressuposto sobre a natureza humana.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">4. A teoria dos três poderes de Montesquieu foi concebida com o objetivo principal de:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="a"> A) Fortalecer o poder executivo sobre os demais para garantir a ordem.</label>
+                        <label><input type="radio" name="q4" value="b"> B) Criar um sistema de freios e contrapesos para manter o equilíbrio e evitar o abuso de poder.</label>
+                        <label><input type="radio" name="q4" value="c"> C) Subordinar o poder judiciário ao legislativo, que representa a vontade do povo.</label>
+                        <label><input type="radio" name="q4" value="d"> D) Unificar os três poderes sob a figura de um monarca absolutista esclarecido.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">5. A crítica de Voltaire ao absolutismo e à intolerância religiosa está diretamente ligada à defesa de qual princípio fundamental para o direito moderno?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="a"> A) O direito à propriedade privada.</label>
+                        <label><input type="radio" name="q5" value="b"> B) A soberania popular e o sufrágio universal.</label>
+                        <label><input type="radio" name="q5" value="c"> C) A liberdade de expressão e de consciência.</label>
+                        <label><input type="radio" name="q5" value="d"> D) O direito à seguridade social garantido pelo Estado.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">6. O "véu da ignorância" proposto por John Rawls é um dispositivo hipotético para garantir que os princípios de justiça sejam escolhidos com:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="a"> A) Eficiência econômica, priorizando o crescimento material da sociedade.</label>
+                        <label><input type="radio" name="q6" value="b"> B) Imparcialidade, já que ninguém conheceria sua própria posição social, classe ou talentos.</label>
+                        <label><input type="radio" name="q6" value="c"> C) Base na tradição e nos costumes de uma determinada cultura.</label>
+                        <label><input type="radio" name="q6" value="d"> D) A concordância unânime de todos os membros da sociedade em uma assembleia real.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">7. A afirmação de Karl Marx de que "o Estado exerce o poder de dominação" contrasta com a visão de Hegel sobre o Estado porque:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="a"> A) Marx via o Estado como um instrumento da luta de classes, enquanto Hegel o via como a mais alta realização da consciência e da razão.</label>
+                        <label><input type="radio" name="q7" value="b"> B) Hegel defendia a abolição do Estado, enquanto Marx propunha o fortalecimento do Estado absolutista.</label>
+                        <label><input type="radio" name="q7" value="c"> C) Marx acreditava que o Estado era necessário para a justiça social, e Hegel o via como uma fonte de opressão.</label>
+                        <label><input type="radio" name="q7" value="d"> D) Ambos concordavam sobre o papel do Estado, mas divergiam sobre a forma de governo ideal.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">8. A análise de Hannah Arendt sobre a "banalidade do mal" implica que grandes atrocidades podem ser cometidas por:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="a"> A) Apenas por indivíduos psicopatas e inerentemente maus.</label>
+                        <label><input type="radio" name="q8" value="b"> B) Pessoas comuns que abdicam da capacidade de pensar criticamente e apenas seguem ordens.</label>
+                        <label><input type="radio" name="q8" value="c"> C) Sociedades sem um sistema jurídico forte e bem definido.</label>
+                        <label><input type="radio" name="q8" value="d"> D) Exclusivamente por governos totalitários, sendo impossível em democracias.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">9. Qual dos pensadores abaixo veria o sistema judicial e prisional não apenas como uma forma de punir crimes, mas como uma sofisticada tecnologia de poder para adestrar e normalizar indivíduos ("biopoder")?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="a"> A) John Locke, em sua defesa dos direitos naturais.</label>
+                        <label><input type="radio" name="q9" value="b"> B) Michel Foucault, em sua análise das relações de poder.</label>
+                        <label><input type="radio" name="q9" value="c"> C) Platão, em sua concepção do Rei-Filósofo.</label>
+                        <label><input type="radio" name="q9" value="d"> D) Aristóteles, em sua classificação das formas de governo.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">10. O "agir comunicativo" de Habermas é um conceito que valoriza a política como um espaço para:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="a"> A) A imposição da vontade da maioria sobre a minoria.</label>
+                        <label><input type="radio" name="q10" value="b"> B) A negociação de interesses baseada unicamente no poder econômico de cada grupo.</label>
+                        <label><input type="radio" name="q10" value="c"> C) O diálogo racional e o debate público em busca do consenso.</label>
+                        <label><input type="radio" name="q10" value="d"> D) A ação estratégica de um líder carismático para alcançar seus objetivos.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+                
+                <div class="question-block">
+                    <p class="question">11. A "Sofocracia" de Platão e a "Aristocracia" de Aristóteles, embora ambas elitistas, diferem em sua base. A primeira se baseia no(a) _______, enquanto a segunda, em sua forma ideal, no(a) _______.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="a"> A) riqueza / poder militar.</label>
+                        <label><input type="radio" name="q11" value="b"> B) conhecimento (razão) / virtude (mérito).</label>
+                        <label><input type="radio" name="q11" value="c"> C) hereditariedade / sorte.</label>
+                        <label><input type="radio" name="q11" value="d"> D) apoio popular / força.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+                
+                <div class="question-block">
+                    <p class="question">12. Qual das seguintes obras estabelece as bases para o contratualismo liberal, defendendo que o governo civil é criado para proteger direitos preexistentes como vida, liberdade e propriedade?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="a"> A) O Leviatã.</label>
+                        <label><input type="radio" name="q12" value="b"> B) O Príncipe.</label>
+                        <label><input type="radio" name="q12" value="c"> C) Dois Tratados sobre o Governo Civil.</label>
+                        <label><input type="radio" name="q12" value="d"> D) Manifesto Comunista.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">13. A dialética em Hegel e em Marx possui uma diferença fundamental. Para Hegel, o motor da história é o conflito de _______, enquanto para Marx, é o conflito de _______.</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="a"> A) indivíduos / nações.</label>
+                        <label><input type="radio" name="q13" value="b"> B) deuses / homens.</label>
+                        <label><input type="radio" name="q13" value="c"> C) ideias (consciência) / classes sociais (condições materiais).</label>
+                        <label><input type="radio" name="q13" value="d"> D) poderes (executivo/legislativo) / sistemas econômicos.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+                
+                <div class="question-block">
+                    <p class="question">14. Qual autor veria a criação de leis através de um amplo debate público e diálogo como a forma mais legítima de política, em oposição a uma visão onde a lei é apenas a imposição de poder?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="a"> A) Habermas.</label>
+                        <label><input type="radio" name="q14" value="b"> B) Maquiavel.</label>
+                        <label><input type="radio" name="q14" value="c"> C) Hobbes.</label>
+                        <label><input type="radio" name="q14" value="d"> D) Marx.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">15. A distinção de Aristóteles entre formas de governo "boas" e "ruins" tem como critério central:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="a"> A) O número de pessoas que governam (um, poucos ou muitos).</label>
+                        <label><input type="radio" name="q15" value="b"> B) Se os governantes visam o bem-comum ou seus interesses particulares.</label>
+                        <label><input type="radio" name="q15" value="c"> C) A existência de uma constituição escrita.</label>
+                        <label><input type="radio" name="q15" value="d"> D) A eficiência econômica do governo.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">16. A noção de que a política é uma "relação de poder" que permeia todas as instâncias sociais, e não apenas o Estado, é central para o pensamento de:</p>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="a"> A) Rawls.</label>
+                        <label><input type="radio" name="q16" value="b"> B) Rousseau.</label>
+                        <label><input type="radio" name="q16" value="c"> C) Foucault.</label>
+                        <label><input type="radio" name="q16" value="d"> D) Locke.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">17. Se um governante precisa tomar uma decisão impopular, mas necessária para a estabilidade do Estado, qual autor argumentaria que a "Virtù" do príncipe reside em agir de forma pragmática, mesmo que isso pareça cruel?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q17" value="a"> A) Platão.</label>
+                        <label><input type="radio" name="q17" value="b"> B) Voltaire.</label>
+                        <label><input type="radio" name="q17" value="c"> C) Maquiavel.</label>
+                        <label><input type="radio" name="q17" value="d"> D) Arendt.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">18. O objetivo da política de "harmonizar interesses individuais e coletivos" encontra um desafio direto na teoria de qual pensador, que vê a história como uma "luta de classes" com interesses irreconciliáveis?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q18" value="a"> A) Karl Marx.</label>
+                        <label><input type="radio" name="q18" value="b"> B) John Locke.</label>
+                        <label><input type="radio" name="q18" value="c"> C) Montesquieu.</label>
+                        <label><input type="radio" name="q18" value="d"> D) Aristóteles.</label>
+                    </div>
+                    <div class="feedback"><p class="explanation"></p></div>
+                </div>
+                
+                <hr>
+                
+                <div class="question-block">
+                    <p class="question">19. (Aberta) Discorra sobre as principais diferenças entre o Estado proposto por Hobbes em "O Leviatã" e o Estado liberal de Locke. Qual a finalidade principal do governo para cada um deles?</p>
+                    <textarea id="q19" name="q19" placeholder="Explique com suas palavras, abordando o estado de natureza, os direitos e o papel do soberano em cada autor."></textarea>
+                    <div class="feedback" id="feedback-q19"><p class="explanation"></p></div>
+                </div>
+
+                <div class="question-block">
+                    <p class="question">20. (Aberta) Explique o conceito de "Biopoder" em Foucault e como ele se relaciona com a ideia de que a política moderna busca o "adestramento" e "conformismo" da população.</p>
+                    <textarea id="q20" name="q20" placeholder="Explique o que é o biopoder, como ele funciona (através de quais mecanismos) e qual seu objetivo, segundo Foucault."></textarea>
+                    <div class="feedback" id="feedback-q20"><p class="explanation"></p></div>
+                </div>
+
+            </form>
+            
+            <button id="submit-btn">Finalizar e Corrigir</button>
+            <div id="results"></div>
+        </div>
+
+        <div id="article-panel" class="panel">
+            <h2>A Evolução do Pensamento Político: Dos Gregos à Crítica Contemporânea</h2>
+            
+            <p>A política, em sua essência, é a arte de organizar, dirigir e regular a vida pública, buscando harmonizar os complexos interesses individuais e coletivos que coexistem em uma sociedade. Ao longo da história, diversos filósofos se debruçaram sobre a natureza do poder, a justiça e a organização do Estado, deixando um legado que molda o direito e a sociedade até hoje.</p>
+
+            <h2>Os Fundamentos Clássicos: Platão e Aristóteles</h2>
+            <p>Na Grécia Antiga, <strong>Platão</strong> via a política como intrinsecamente ligada à ética e à busca pela cidade ideal. Para ele, o governo justo seria a "Sofocracia", liderado por um Rei-Filósofo, cuja sabedoria e razão o tornariam o mais apto a governar. Seu discípulo, <strong>Aristóteles</strong>, adotou uma abordagem mais pragmática, tratando a política como uma ciência que busca o bem-comum. Ele famosamente definiu o ser humano como um "animal político" (zoon politikon), cuja natureza só se realiza plenamente na vida em comunidade (pólis). Aristóteles também classificou as formas de governo, separando as boas (Monarquia, Aristocracia, Politeia) das suas versões corrompidas e ruins (Tirania, Oligarquia, Democracia).</p>
+
+            <h2>A Ruptura Renascentista: Maquiavel</h2>
+            <p><strong>Nicolau Maquiavel</strong> marca uma virada crucial no pensamento político. Em sua obra "O Príncipe", ele separa a política da moral tradicional, analisando-a como uma disputa pelo poder em seu estado bruto. A famosa máxima "os fins justificam os meios" sintetiza sua visão de que um governante deve ser pragmático. Para Maquiavel, o sucesso político depende da combinação da <strong>Virtù</strong> (a capacidade e preparo do governante para agir) com a habilidade de lidar com a <strong>Fortuna</strong> (a sorte ou o acaso).</p>
+
+            <h2>Os Contratualistas e a Origem do Estado</h2>
+            <p>Nos séculos XVII e XVIII, os contratualistas buscaram explicar a origem do Estado a partir de um pacto social. <strong>Thomas Hobbes</strong>, em "O Leviatã", defendia um Estado Absolutista, argumentando que, no "estado de natureza", a vida seria uma "guerra de todos contra todos", e os indivíduos cederiam sua liberdade em troca de segurança. Em contraste, <strong>John Locke</strong>, um dos pais do liberalismo, via o estado de natureza como um lugar onde os indivíduos já possuíam direitos naturais (vida, liberdade, propriedade). Para ele, o governo civil é criado com a finalidade específica de proteger esses direitos, como exposto em "Dois Tratados sobre o Governo Civil". Já <strong>Jean-Jacques Rousseau</strong>, em "Do Contrato Social", idealizava o estado de natureza e argumentava que o pacto social legítimo deveria se basear na vontade geral da comunidade, e não na proteção de interesses individuais.</p>
+
+            <h2>Iluminismo e as Estruturas do Estado Moderno</h2>
+            <p>O Iluminismo trouxe contribuições vitais para o direito constitucional. <strong>Montesquieu</strong>, em "O Espírito das Leis", desenvolveu a Teoria dos Três Poderes (Executivo, Legislativo e Judiciário), propondo um sistema de freios e contrapesos para manter o equilíbrio e evitar o despotismo. Por sua vez, <strong>Voltaire</strong> foi um defensor incansável da liberdade de expressão e de consciência, tornando-se um crítico feroz do absolutismo e da intolerância religiosa.</p>
+
+            <h2>Idealismo, Materialismo e a Crítica ao Estado</h2>
+            <p>No século XIX, <strong>Hegel</strong> propôs uma visão dialética da história (tese + antítese = síntese), na qual o Estado seria a mais alta realização da consciência e da razão. <strong>Karl Marx</strong> inverteu essa lógica com seu materialismo histórico dialético. Para ele, as condições materiais de produção determinam a sociedade, e a história é movida pela luta de classes. Nessa visão, o Estado não é um árbitro neutro, mas um instrumento de dominação da classe dominante, como detalhado no "Manifesto Comunista".</p>
+
+            <h2>Pensamento Político Contemporâneo</h2>
+            <p>O século XX trouxe novas e complexas reflexões. <strong>Hannah Arendt</strong> redefiniu a política como o espaço da ação e da liberdade no âmbito público e analisou a "banalidade do mal" como a capacidade de pessoas comuns cometerem atrocidades ao abdicarem do pensamento crítico. <strong>John Rawls</strong>, em "Uma Teoria da Justiça", propôs uma política baseada na justiça como equidade, utilizando o conceito do "véu da ignorância" para estabelecer princípios justos de forma imparcial. <strong>Jürgen Habermas</strong> vê a política como o espaço do agir comunicativo, onde o diálogo e o debate racional buscam o consenso. Finalmente, <strong>Michel Foucault</strong> deslocou a análise do Estado para as relações de poder difusas na sociedade. Em obras como "Vigiar e Punir", ele explora como o poder molda a subjetividade e introduz o conceito de "Biopoder": o controle sobre os corpos e a vida das populações, visando o adestramento e o conformismo.</p>
+
+        </div>
+    </div>
+
+    <script>
+        // Lógica de Tabs
+        function showPanel(panelId) {
+            document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(button => button.classList.remove('active'));
+            document.getElementById(panelId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        const answers = {
+            q1: { correct: 'b', text: "Correto. Para Aristóteles, a pólis (cidade-estado) é o espaço onde o ser humano, por sua natureza política, pode alcançar sua plena realização e buscar o bem-comum." },
+            q2: { correct: 'b', text: "Correto. Maquiavel é considerado o fundador da ciência política moderna por analisar o poder como ele realmente funciona ('verdade efetiva das coisas'), separando-o da moralidade e da religião." },
+            q3: { correct: 'b', text: "Correto. Essa é a distinção central: para Hobbes, o homem em seu estado natural é egoísta e violento, necessitando de um poder soberano para impor a ordem. Para Rousseau, o homem nasce bom, mas a sociedade o corrompe." },
+            q4: { correct: 'b', text: "Correto. A principal finalidade da separação de poderes em Montesquieu é evitar a concentração de poder nas mãos de um único órgão ou pessoa, garantindo a liberdade através do controle mútuo entre os poderes." },
+            q5: { correct: 'c', text: "Correto. A luta de Voltaire contra a tirania e o fanatismo religioso foi um pilar para a consagração da liberdade de expressão e de crença como direitos humanos fundamentais." },
+            q6: { correct: 'b', text: "Correto. Sob o 'véu da ignorância', as pessoas não saberiam suas próprias características (riqueza, talento, etc.), forçando-as a escolher princípios que seriam justos para qualquer posição na sociedade." },
+            q7: { correct: 'a', text: "Correto. Hegel idealiza o Estado como a encarnação da razão universal. Marx, por outro lado, o 'desmascara' como um comitê que gerencia os negócios da burguesia, perpetuando a exploração." },
+            q8: { correct: 'b', text: "Correto. Arendt observou que o oficial nazista Adolf Eichmann não era um monstro, mas um funcionário medíocre e incapaz de refletir sobre seus atos. A 'banalidade do mal' reside nessa recusa ao pensamento." },
+            q9: { correct: 'b', text: "Correto. Foucault analisou como instituições (prisões, escolas, hospitais) exercem um 'poder disciplinar' sobre os corpos para torná-los dóceis e produtivos, uma manifestação do biopoder." },
+            q10: { correct: 'c', text: "Correto. Habermas defende uma democracia deliberativa, onde a legitimidade das decisões políticas deriva da qualidade do debate público e da busca por um consenso alcançado através da argumentação." },
+            q11: { correct: 'b', text: "Correto. A sofocracia platônica é o 'governo dos sábios' (filósofos). A aristocracia, em sua forma pura para Aristóteles, é o 'governo dos melhores' (mais virtuosos)." },
+            q12: { correct: 'c', text: "Correto. É em 'Dois Tratados sobre o Governo Civil' que Locke estabelece os fundamentos do liberalismo, argumentando que o governo existe por consentimento para proteger direitos que são anteriores a ele." },
+            q13: { correct: 'c', text: "Correto. Hegel tem uma dialética idealista. Marx a 'coloca de ponta-cabeça', criando a dialética materialista histórica, onde as contradições nas forças produtivas e relações de produção movem a história." },
+            q14: { correct: 'a', text: "Correto. A Teoria do Agir Comunicativo de Habermas é centrada na ideia de que a validade das normas jurídicas e políticas vem de um processo de deliberação racional e inclusivo." },
+            q15: { correct: 'b', text: "Correto. Para Aristóteles, uma Monarquia (governo de um) que visa o bem-comum é boa; uma Tirania (governo de um) que visa o interesse próprio é ruim. O mesmo critério se aplica aos governos de poucos e de muitos." },
+            q16: { correct: 'c', text: "Correto. Foucault argumenta que o poder não está localizado apenas no Estado, mas é uma rede de relações que atravessa toda a sociedade, produzindo saber, discursos e subjetividades." },
+            q17: { correct: 'c', text: "Correto. Maquiavel aconselharia o príncipe a usar de sua 'Virtù' para fazer o que for necessário pela 'razão de Estado', mesmo que isso implique violar a moralidade convencional." },
+            q18: { correct: 'a', text: "Correto. Na visão marxista, a ideia de 'harmonizar' interesses é uma ilusão ideológica, pois os interesses da burguesia (exploração) e do proletariado (fim da exploração) são fundamentalmente antagônicos." }
+        };
+
+        // Respostas das abertas
+        const openAnswers = {
+            q19: {
+                keywords: ["hobbes", "locke", "absolutista", "absolutismo", "liberal", "segurança", "paz", "medo", "guerra", "direitos", "propriedade", "vida", "liberdade"],
+                minKeywords: 4,
+                modelAnswer: "Para Hobbes, o governo (o Leviatã) deve ser absoluto, pois sua principal finalidade é garantir a segurança e a paz, tirando a humanidade de um estado de natureza de 'guerra de todos contra todos'. Os indivíduos abrem mão de quase toda a sua liberdade por essa segurança. Para Locke, o governo é liberal e limitado. Sua finalidade é proteger os direitos naturais preexistentes (vida, liberdade, propriedade). Se o governo violar esses direitos, o povo tem o direito de se rebelar."
+            },
+            q20: {
+                keywords: ["foucault", "biopoder", "poder", "corpos", "população", "vida", "disciplina", "adestramento", "controle", "conformismo", "vigiar", "punir", "normalizar"],
+                minKeywords: 4,
+                modelAnswer: "Biopoder, para Foucault, é uma forma de poder que surgiu na modernidade, focada em administrar a vida das populações (taxas de natalidade, saúde pública, longevidade). Ele opera através de tecnologias de 'disciplina' que visam o 'adestramento' dos corpos individuais (em escolas, prisões, fábricas) e de regulamentações que controlam a população como um todo. O objetivo não é apenas punir, mas sim normalizar, gerenciar e otimizar a vida para torná-la produtiva e conformada às normas sociais."
+            }
+        };
+
+        function normalizeText(text) {
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+
+        document.querySelectorAll('.options input').forEach(input => {
+            input.addEventListener('change', function() {
+                const qName = this.name;
+                const questionBlock = this.closest('.question-block');
+                const feedbackDiv = questionBlock.querySelector('.feedback');
+                const explanationP = feedbackDiv.querySelector('.explanation');
+                const isCorrect = this.value === answers[qName].correct;
+
+                feedbackDiv.className = `feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                explanationP.textContent = answers[qName].text;
+                if (!isCorrect) explanationP.textContent = "Incorreto. " + explanationP.textContent;
+                feedbackDiv.style.display = 'block';
+                
+                questionBlock.querySelectorAll('input').forEach(radio => radio.disabled = true);
+            });
+        });
+
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            let score = 0;
+            const totalQuestions = Object.keys(answers).length + Object.keys(openAnswers).length;
+
+            // Avalia múltipla escolha
+            for (const q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q].correct) {
+                    score++;
+                }
+            }
+            
+            // Avalia abertas
+            for (const q in openAnswers) {
+                const userAnswer = normalizeText(document.getElementById(q).value);
+                const feedbackDiv = document.getElementById(`feedback-${q}`);
+                const explanationP = feedbackDiv.querySelector('.explanation');
+                let matchedKeywords = 0;
+                
+                openAnswers[q].keywords.forEach(keyword => {
+                    if (userAnswer.includes(keyword)) {
+                        matchedKeywords++;
+                    }
+                });
+
+                if (matchedKeywords >= openAnswers[q].minKeywords) {
+                    score++;
+                    feedbackDiv.className = 'feedback correct';
+                    explanationP.innerHTML = `<strong>Análise:</strong> Sua resposta foi considerada contextualmente correta. <br><br> <span class="model-answer">Resposta Modelo:</span> ${openAnswers[q].modelAnswer}`;
+                } else {
+                    feedbackDiv.className = 'feedback incorrect';
+                     explanationP.innerHTML = `<strong>Análise:</strong> Sua resposta não atingiu os pontos-chave esperados. <br><br> <span class="model-answer">Resposta Modelo:</span> ${openAnswers[q].modelAnswer}`;
+                }
+                feedbackDiv.style.display = 'block';
+            }
+
+            const percentage = (score / totalQuestions) * 100;
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = `Seu resultado final: ${score} de ${totalQuestions} questões corretas.<br><strong>Percentual de acerto: ${percentage.toFixed(1)}%</strong>`;
+            window.scrollTo(0, document.body.scrollHeight);
+        });
+
+    </script>
+
+</body>
+</html>
